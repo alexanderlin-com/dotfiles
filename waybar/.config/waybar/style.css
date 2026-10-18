@@ -58,6 +58,16 @@ window#waybar {
     padding: 0 10px;
 }
 
+#custom-power {
+    padding: 0 12px;
+    color: @pink;
+}
+
+#custom-power:hover {
+    background: @pink;
+    color: @bg;
+}
+
 #window    { color: @dim; }
 #clock     { color: @fg; }
 #cpu       { color: @blue; }

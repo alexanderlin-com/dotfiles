@@ -9,7 +9,7 @@
 
     "modules-left": ["hyprland/workspaces", "hyprland/window"],
     "modules-center": ["clock"],
-    "modules-right": ["cpu", "memory", "pulseaudio", "network", "tray"],
+    "modules-right": ["cpu", "memory", "pulseaudio", "network", "tray", "custom/power"],
 
     "hyprland/workspaces": {
         "format": "{id}",
@@ -53,5 +53,11 @@
 
     "tray": {
         "spacing": 8
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "tooltip-format": "power menu",
+        "on-click": "~/.config/waybar/power-menu.sh"
     }
 }
