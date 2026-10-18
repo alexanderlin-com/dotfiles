@@ -46,10 +46,18 @@ dotfiles/
 │       ├── monitors.lua             machine specific
 │       ├── programs.lua
 │       ├── rules.lua
-│       └── hyprpaper.conf
+│       ├── hyprpaper.conf
+│       ├── hyprlock.conf
+│       └── hypridle.conf
+├── fuzzel/
+│   └── .config/fuzzel/          ->  ~/.config/fuzzel
+│       └── fuzzel.ini
 ├── kitty/
 │   └── .config/kitty/           ->  ~/.config/kitty
 │       └── kitty.conf
+├── mako/
+│   └── .config/mako/            ->  ~/.config/mako
+│       └── config
 ├── waybar/
 │   └── .config/waybar/          ->  ~/.config/waybar
 │       ├── config.jsonc
@@ -60,8 +68,10 @@ dotfiles/
 
 | Package  | Links to          | Contents                                          |
 | -------- | ----------------- | ------------------------------------------------- |
-| `hypr`   | `~/.config/hypr`  | Hyprland Lua config split into modules, hyprpaper |
+| `hypr`   | `~/.config/hypr`  | Hyprland Lua config split into modules, plus hyprpaper, hyprlock and hypridle |
+| `fuzzel` | `~/.config/fuzzel`| App launcher, themed in Noct                      |
 | `kitty`  | `~/.config/kitty` | Terminal config                                   |
+| `mako`   | `~/.config/mako`  | Notification daemon, themed in Noct               |
 | `waybar` | `~/.config/waybar`| Status bar config and stylesheet                  |
 | `system` | not linked        | Root-owned files, deployed with `sudo` and `cp`   |
 
@@ -107,7 +117,7 @@ Run all commands from the repo root (`cd ~/Projects/dotfiles`).
 | ----------------------------- | ------------------------------------------------------ |
 | Preview a link (changes nothing) | `stow -n -v -t ~ <package>`                         |
 | Link a package                | `stow -v -t ~ <package>`                               |
-| Link several packages         | `stow -v -t ~ hypr kitty waybar`                       |
+| Link several packages         | `stow -v -t ~ hypr fuzzel kitty mako waybar`           |
 | Unlink a package              | `stow -D -v -t ~ <package>`                            |
 | Re-link (unlink, then link)   | `stow -R -v -t ~ <package>`                            |
 | List links in `~/.config`     | `ls -l ~/.config \| grep -- '->'`                      |
@@ -184,17 +194,20 @@ Hyprland 0.55 and later use Lua as the default config language. The entry point 
 | --------------- | --------------------------------------------- |
 | `env.lua`       | Environment variables, including NVIDIA ones  |
 | `monitors.lua`  | Output layout, specific to this machine       |
-| `programs.lua`  | Default applications (terminal, launcher)     |
+| `programs.lua`  | Default applications (terminal, file manager, launcher, browser, notes) |
 | `keybinds.lua`  | Key bindings                                  |
 | `rules.lua`     | Window and workspace rules                    |
 | `appearance.lua`, `colors.lua`, `animations.lua` | Look and feel   |
 | `input.lua`     | Keyboard, mouse, touchpad                     |
 | `autostart.lua` | Programs started with the session             |
 | `hyprpaper.conf`| Wallpaper daemon config                       |
+| `hyprlock.conf` | Lockscreen, themed in Noct                    |
+| `hypridle.conf` | Idle timeouts: lock at 10 min, screens off at 15 |
 
 Notes:
 
-- Companion tools such as hypridle, hyprlock and hyprpaper keep their own config files in the same `~/.config/hypr` folder. They may still use the older `.conf` format, so check each tool's documentation.
+- Companion tools such as hypridle, hyprlock and hyprpaper keep their own config files in the same `~/.config/hypr` folder. They still use the older `.conf` format, so check each tool's documentation.
+- Dispatchers called through `hyprctl dispatch` must use the Lua syntax. `hyprctl dispatch dpms off` errors out on a Lua config. Use `hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'`, as `hypridle.conf` does. Many example configs online still use the old form.
 - A Lua `local` variable in one file is not visible in another. Define it where it is used, or have the module return it.
 - Find output names with `hyprctl monitors`. Only `monitors.lua` should differ between machines.
 - After every edit, run `hyprctl configerrors`. An empty result means the config parsed. Hyprland normally reloads on save, and `hyprctl reload` forces it.
@@ -285,10 +298,14 @@ Theme rules:
 4. Install the packages:
 
    ```
-   sudo dnf install stow git kitty waybar seahorse snapper
+   sudo dnf install stow git kitty waybar fuzzel mako seahorse snapper
    sudo dnf copr enable lionheartp/Hyprland
    sudo dnf install hyprland xdg-desktop-portal-hyprland
+   sudo dnf install hyprpaper hyprlock hypridle hyprpolkitagent
+   sudo dnf install grim slurp wl-clipboard cliphist libnotify
    ```
+
+   Install FiraCode Nerd Font as well. Waybar, fuzzel, mako and hyprlock are all set to use it.
 
 5. Clone and link:
 
@@ -297,8 +314,8 @@ Theme rules:
    git clone git@github.com:<user>/dotfiles.git
    cd dotfiles
    # Move any existing ~/.config/<app> folders aside first.
-   stow -n -v -t ~ hypr kitty waybar
-   stow -v -t ~ hypr kitty waybar
+   stow -n -v -t ~ hypr fuzzel kitty mako waybar
+   stow -v -t ~ hypr fuzzel kitty mako waybar
    ```
 
 6. Adjust `hypr/.config/hypr/monitors.lua` for the new machine.
@@ -340,11 +357,14 @@ Theme rules:
 ## Roadmap
 
 - [x] Hyprland on Fedora 44 with the SDDM uwsm session
-- [x] Stow-managed `hypr`, `kitty`, `waybar`
-- [ ] Launcher (fuzzel or rofi)
-- [ ] Apply the `noct` palette across kitty, waybar and the launcher
-- [ ] Notifications, clipboard history, polkit agent
-- [ ] hyprlock, hypridle, hyprpaper
+- [x] Stow-managed `hypr`, `fuzzel`, `kitty`, `mako`, `waybar`
+- [x] Launcher (fuzzel)
+- [x] Apply the `noct` palette across kitty, waybar, the launcher, notifications and the lockscreen
+- [x] Notifications (mako), clipboard history (cliphist), polkit agent
+- [x] hyprlock, hypridle, hyprpaper
+- [ ] Screenshot keybind check, lockscreen check
+- [ ] GTK and Qt theming so Nautilus and file dialogs match
+- [ ] Move the wallpaper into the repo
 - [ ] Custom minimal SDDM theme, copied from `system/` and not symlinked
 - [ ] GRUB theme
 - [ ] Fix low volume steps on the USB audio card (PipeWire or WirePlumber)
