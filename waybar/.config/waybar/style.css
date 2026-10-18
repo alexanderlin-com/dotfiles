@@ -1,0 +1,81 @@
+/* Noct */
+@define-color bg       #0A0A0A;
+@define-color fg       #EEFFFF;
+@define-color indigo   #3D3D6B;
+@define-color dim      #7A7A9A;
+@define-color lavender #CDB4FF;
+@define-color cyan     #97EEFF;
+@define-color pink     #FF8FAB;
+@define-color green    #B8F0B0;
+@define-color peach    #FFD6A5;
+@define-color blue     #A0C4FF;
+
+* {
+    font-family: "FiraCode Nerd Font", "Fira Code", monospace;
+    font-size: 12px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: rgba(10, 10, 10, 0.85);
+    color: @fg;
+    border: 1px solid @indigo;
+    border-radius: 3px;
+}
+
+/* Workspaces */
+#workspaces button {
+    padding: 0 9px;
+    color: @dim;
+    background: transparent;
+}
+
+#workspaces button:hover {
+    background: @indigo;
+    color: @fg;
+}
+
+#workspaces button.active {
+    background: @lavender;
+    color: @bg;
+}
+
+#workspaces button.urgent {
+    background: @pink;
+    color: @bg;
+}
+
+/* Modules */
+#window,
+#clock,
+#cpu,
+#memory,
+#pulseaudio,
+#network,
+#tray {
+    padding: 0 10px;
+}
+
+#window    { color: @dim; }
+#clock     { color: @fg; }
+#cpu       { color: @blue; }
+#memory    { color: @peach; }
+#pulseaudio { color: @lavender; }
+#network   { color: @cyan; }
+
+#pulseaudio.muted,
+#network.disconnected {
+    color: @pink;
+}
+
+tooltip {
+    background: @bg;
+    border: 1px solid @indigo;
+    border-radius: 3px;
+}
+
+tooltip label {
+    color: @fg;
+}
