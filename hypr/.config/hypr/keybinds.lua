@@ -47,6 +47,19 @@ hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
+-- Lock the screen
+hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
+
+-- Screenshots: Print = pick a region, SHIFT + Print = all screens.
+-- Saved to ~/Pictures/Screenshots and copied to the clipboard.
+local shot = [[sh -c 'f="$HOME/Pictures/Screenshots/$(date +"Screenshot From %Y-%m-%d %H-%M-%S").png"; ]]
+local shot_end = [[ "$f" && wl-copy < "$f" && notify-send "Screenshot saved" "$f"']]
+hl.bind("Print",         hl.dsp.exec_cmd(shot .. [[grim -g "$(slurp)"]] .. shot_end))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd(shot .. "grim" .. shot_end))
+
+-- Clipboard history picker
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("sh -c 'cliphist list | fuzzel --dmenu | cliphist decode | wl-copy'"))
+
 -- Multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
