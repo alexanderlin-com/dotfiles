@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=Noct
+Description=Near-black login screen with a pastel accent palette and a looping video background
+Author=Alexander Lin
+Version=1.0
+Type=sddm-theme
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=noct
+Theme-API=2.0
+QtVersion=6
