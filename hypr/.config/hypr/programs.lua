@@ -1,7 +1,7 @@
 return {
     terminal    = "kitty",
-    fileManager = "dolphin",
-    menu        = "hyprlauncher",
+    fileManager = "nautilus",
+    menu        = "fuzzel",
     browser     = "brave-browser",
     notes       = "flatpak run md.obsidian.Obsidian",
 }
