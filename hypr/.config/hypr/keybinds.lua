@@ -37,7 +37,7 @@ end
 
 -- Special workspace (scratchpad)
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + ALT + S",   hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
@@ -50,12 +50,15 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 -- Lock the screen
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
 
--- Screenshots: Print = pick a region, SHIFT + Print = all screens.
+-- Screenshots, like Windows' Win + Shift + S: the screen dims, drag a region.
+-- mainMod + SHIFT + S = region, mainMod + CTRL + S = all screens.
 -- Saved to ~/Pictures/Screenshots and copied to the clipboard.
 local shot = [[sh -c 'f="$HOME/Pictures/Screenshots/$(date +"Screenshot From %Y-%m-%d %H-%M-%S").png"; ]]
 local shot_end = [[ "$f" && wl-copy < "$f" && notify-send "Screenshot saved" "$f"']]
-hl.bind("Print",         hl.dsp.exec_cmd(shot .. [[grim -g "$(slurp)"]] .. shot_end))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd(shot .. "grim" .. shot_end))
+-- slurp colors are RRGGBBAA: dimmed background, clear selection, lavender border.
+local slurp = [[slurp -b 0A0A0A99 -s 00000000 -c CDB4FFFF -w 1]]
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(shot .. [[grim -g "$(]] .. slurp .. [[)"]] .. shot_end))
+hl.bind(mainMod .. " + CTRL + S",  hl.dsp.exec_cmd(shot .. "grim" .. shot_end))
 
 -- Clipboard history picker
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("sh -c 'cliphist list | fuzzel --dmenu | cliphist decode | wl-copy'"))
