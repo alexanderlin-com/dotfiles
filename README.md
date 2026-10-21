@@ -22,6 +22,7 @@ This repository holds the real files. Stow places symlinks in `$HOME` that point
   - [Hyprland config layout](#hyprland-config-layout)
   - [Session start and login](#session-start-and-login)
   - [System files (not symlinked)](#system-files-not-symlinked)
+    - [The Noct SDDM theme](#the-noct-sddm-theme)
   - [Fresh machine setup](#fresh-machine-setup)
   - [Secrets and hygiene](#secrets-and-hygiene)
   - [Troubleshooting](#troubleshooting)
@@ -61,8 +62,14 @@ dotfiles/
 ├── waybar/
 │   └── .config/waybar/          ->  ~/.config/waybar
 │       ├── config.jsonc
-│       └── style.css
+│       ├── style.css
+│       └── power-menu.sh            fuzzel menu behind the bar's power button
+├── wireplumber/
+│   └── .config/wireplumber/     ->  ~/.config/wireplumber
+│       └── wireplumber.conf.d/
+│           └── 51-sound-blaster-play3-volume.conf
 ├── system/                      NOT stowed, deployed by copy (see System files)
+│   └── sddm/                        login screen theme and its config
 └── README.md
 ```
 
@@ -72,7 +79,8 @@ dotfiles/
 | `fuzzel` | `~/.config/fuzzel`| App launcher, themed in Noct                      |
 | `kitty`  | `~/.config/kitty` | Terminal config                                   |
 | `mako`   | `~/.config/mako`  | Notification daemon, themed in Noct               |
-| `waybar` | `~/.config/waybar`| Status bar config and stylesheet                  |
+| `waybar` | `~/.config/waybar`| Status bar config, stylesheet and power menu      |
+| `wireplumber` | `~/.config/wireplumber` | Audio rule for the USB sound card volume curve |
 | `system` | not linked        | Root-owned files, deployed with `sudo` and `cp`   |
 
 ## How the symlinks work
@@ -117,7 +125,7 @@ Run all commands from the repo root (`cd ~/Projects/dotfiles`).
 | ----------------------------- | ------------------------------------------------------ |
 | Preview a link (changes nothing) | `stow -n -v -t ~ <package>`                         |
 | Link a package                | `stow -v -t ~ <package>`                               |
-| Link several packages         | `stow -v -t ~ hypr fuzzel kitty mako waybar`           |
+| Link several packages         | `stow -v -t ~ hypr fuzzel kitty mako waybar wireplumber` |
 | Unlink a package              | `stow -D -v -t ~ <package>`                            |
 | Re-link (unlink, then link)   | `stow -R -v -t ~ <package>`                            |
 | List links in `~/.config`     | `ls -l ~/.config \| grep -- '->'`                      |
@@ -210,6 +218,8 @@ Notes:
 - Dispatchers called through `hyprctl dispatch` must use the Lua syntax. `hyprctl dispatch dpms off` errors out on a Lua config. Use `hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'`, as `hypridle.conf` does. Many example configs online still use the old form.
 - A Lua `local` variable in one file is not visible in another. Define it where it is used, or have the module return it.
 - Find output names with `hyprctl monitors`. Only `monitors.lua` should differ between machines.
+- Workspace defaults: the middle monitor (DP-1) starts on workspace 1, the left one (DP-3) on 9 and the right one (HDMI-A-2) on 10. Workspaces 2-8 are not pinned, so they open on whichever monitor is focused. Rules only apply to newly created workspaces, so a running session keeps its old ones until the next login.
+- Volume keys move 2% per press, and 1% with Shift held. The USB card only has 88 hardware steps, so 1% presses sometimes land on the same step.
 - After every edit, run `hyprctl configerrors`. An empty result means the config parsed. Hyprland normally reloads on save, and `hyprctl reload` forces it.
 - The Hyprland wiki (wiki.hypr.land) is the authority on Lua syntax. Verify option names there before trusting generated config.
 
@@ -259,20 +269,20 @@ system/
 Current=<theme-name>
 ```
 
-Deploy (read what you are copying first):
+Deploy (read what you are copying first). Copy the theme before the `theme.conf` that selects it, so SDDM never points at a theme that is not there yet:
 
 ```
 cd ~/Projects/dotfiles
-sudo install -D -m 0644 -o root -g root system/sddm/theme.conf /etc/sddm.conf.d/theme.conf
 sudo mkdir -p /usr/share/sddm/themes
 sudo cp -r --no-preserve=mode,ownership system/sddm/themes/<theme-name> /usr/share/sddm/themes/
 sudo chown -R root:root /usr/share/sddm/themes/<theme-name>
 sudo chmod -R u=rwX,go=rX /usr/share/sddm/themes/<theme-name>
 sudo restorecon -Rv /usr/share/sddm/themes/<theme-name>
-ls -l /usr/share/sddm/themes/<theme-name>
+ls -lZ /usr/share/sddm/themes/<theme-name>
+sudo install -D -m 0644 -o root -g root system/sddm/theme.conf /etc/sddm.conf.d/theme.conf
 ```
 
-The last line should show `root root` as owner and group. Plain `cp` run with `sudo` produces root-owned files. Tools that preserve ownership, such as `rsync -a`, can leave user-owned files in a system path.
+The `ls` line should show `root root` as owner and group, world-readable files, and an `usr_t` SELinux context. Plain `cp` run with `sudo` produces root-owned files. Tools that preserve ownership, such as `rsync -a`, can leave user-owned files in a system path.
 
 Theme rules:
 
@@ -287,6 +297,24 @@ Theme rules:
   Test mode has no SDDM daemon behind it, so the login button cannot complete a real login. Only a real login proves a theme works.
 - Revert: press Ctrl+Alt+F3, log in at the TTY, delete `/etc/sddm.conf.d/theme.conf`, and reboot.
 - Btrfs snapshots of `/` do not cover `/home` or `/boot`. Take a snapshot before system changes, and rely on git for dotfiles.
+
+  ```
+  sudo snapper -c root create --description "before sddm theme"
+  sudo snapper -c root list
+  ```
+
+### The Noct SDDM theme
+
+`system/sddm/themes/noct/` is a custom QML theme (Qt 6, SDDM 0.21) in the Noct palette:
+
+- A card offset to the left with the clock, user, password field, session picker and suspend, reboot and shutdown links.
+- The card appears on one screen only. By default that is Qt's primary screen, which is also where SDDM sends keyboard focus. Set `primaryScreen=<output name>` in the theme's `theme.conf` to choose another one. An unknown name falls back to the primary screen, so there is always a login box.
+- A looping video background (`assets/background.mp4`) with a still frame (`assets/poster.jpg`) underneath as a fallback.
+- The font is system-wide **Fira Code**. The greeter runs as the `sddm` user and cannot see fonts in `~/.local/share/fonts`, so the Nerd Font would not load.
+
+The video and poster are third-party media, so they are listed in `.gitignore` and are not in the repo. On a fresh clone, copy your own `background.mp4` and `poster.jpg` into `assets/` before deploying, or the theme shows a plain black background. Check the license before removing those `.gitignore` lines.
+
+Before logging out after a deploy, check that the session dropdown shows **Hyprland (uwsm-managed)**. Preview results can differ from a real login, and the preview showed GNOME Classic as the default.
 
 ## Fresh machine setup
 
@@ -305,7 +333,7 @@ Theme rules:
    sudo dnf install grim slurp wl-clipboard cliphist libnotify
    ```
 
-   Install FiraCode Nerd Font as well. Waybar, fuzzel, mako and hyprlock are all set to use it.
+   Install FiraCode Nerd Font as well. Waybar, fuzzel, mako and hyprlock are all set to use it. The SDDM theme uses the system-wide `fira-code-fonts` package instead.
 
 5. Clone and link:
 
@@ -314,11 +342,11 @@ Theme rules:
    git clone git@github.com:<user>/dotfiles.git
    cd dotfiles
    # Move any existing ~/.config/<app> folders aside first.
-   stow -n -v -t ~ hypr fuzzel kitty mako waybar
-   stow -v -t ~ hypr fuzzel kitty mako waybar
+   stow -n -v -t ~ hypr fuzzel kitty mako waybar wireplumber
+   stow -v -t ~ hypr fuzzel kitty mako waybar wireplumber
    ```
 
-6. Adjust `hypr/.config/hypr/monitors.lua` for the new machine.
+6. Adjust `hypr/.config/hypr/monitors.lua` for the new machine. The WirePlumber rule matches one specific sound card by its device name, which includes a serial number, so it only applies to the same card.
 7. Log in through the display manager and pick the Hyprland (uwsm) session.
 
 ## Secrets and hygiene
@@ -353,18 +381,22 @@ Theme rules:
 | VS Code sign-in does nothing | Portal not running or keyring locked | Log in through SDDM with the uwsm session. Check the three verification commands above. Unlock the keyring in Seahorse |
 | Waybar did not pick up changes | Config not reloaded | `pkill -SIGUSR2 waybar`, or restart it |
 | Login screen is black after a theme change | Theme failed to load | Ctrl+Alt+F3, remove `/etc/sddm.conf.d/theme.conf`, reboot |
+| "Failed unit detected: app-nvidia-settings..." notification | NVIDIA's login autostart runs `nvidia-settings -l`, which needs X11 and fails on Wayland | Hide it for your user: put `Hidden=true` in `~/.config/autostart/nvidia-settings-user.desktop`, then `systemctl --user daemon-reload && systemctl --user reset-failed` |
+| The quietest part of the volume slider is silent on the USB card | PipeWire's cubic slider assumes about 60 dB, but the card only has 44 dB of hardware range, so the bottom ~18% is clamped to the quietest step | The `wireplumber` package sets `api.alsa.ignore-dB = true` for the card. Restart with `systemctl --user restart wireplumber` |
 
 ## Roadmap
 
 - [x] Hyprland on Fedora 44 with the SDDM uwsm session
-- [x] Stow-managed `hypr`, `fuzzel`, `kitty`, `mako`, `waybar`
+- [x] Stow-managed `hypr`, `fuzzel`, `kitty`, `mako`, `waybar`, `wireplumber`
 - [x] Launcher (fuzzel)
 - [x] Apply the `noct` palette across kitty, waybar, the launcher, notifications and the lockscreen
 - [x] Notifications (mako), clipboard history (cliphist), polkit agent
 - [x] hyprlock, hypridle, hyprpaper
-- [ ] Screenshot keybind check, lockscreen check
-- [ ] GTK and Qt theming so Nautilus and file dialogs match
+- [x] Screenshot keybind and lockscreen checks
+- [x] Waybar power menu
+- [x] Fix the silent bottom of the volume slider on the USB audio card (WirePlumber `ignore-dB`), with 2% and 1% volume steps
+- [ ] Custom SDDM theme (`noct`): built and previewed, still to be verified on a real login
+- [ ] GTK and Qt theming, plus a cursor theme, so Nautilus and file dialogs match
 - [ ] Move the wallpaper into the repo
-- [ ] Custom minimal SDDM theme, copied from `system/` and not symlinked
+- [ ] Waybar extras: media widget, Do Not Disturb toggle, idle inhibitor, GPU readout
 - [ ] GRUB theme
-- [ ] Fix low volume steps on the USB audio card (PipeWire or WirePlumber)

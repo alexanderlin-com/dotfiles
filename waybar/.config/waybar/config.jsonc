@@ -41,7 +41,7 @@
         "format": "VOL {volume}%",
         "format-muted": "VOL MUTE",
         "on-click": "pavucontrol",
-        "scroll-step": 5
+        "scroll-step": 2
     },
 
     "network": {
