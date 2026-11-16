@@ -51,6 +51,9 @@ dotfiles/
 │       ├── scripts/wallpaper.sh     wallpaper picker for ~/Wallpapers
 │       ├── hyprlock.conf
 │       └── hypridle.conf
+├── cava/
+│   └── .config/cava/            ->  ~/.config/cava
+│       └── config
 ├── fuzzel/
 │   └── .config/fuzzel/          ->  ~/.config/fuzzel
 │       └── fuzzel.ini
@@ -84,6 +87,7 @@ dotfiles/
 | Package  | Links to          | Contents                                          |
 | -------- | ----------------- | ------------------------------------------------- |
 | `hypr`   | `~/.config/hypr`  | Hyprland Lua config split into modules, plus hyprpaper, hyprlock and hypridle |
+| `cava`   | `~/.config/cava` | Audio visualizer, Noct gradient                   |
 | `fuzzel` | `~/.config/fuzzel`| App launcher, themed in Noct                      |
 | `kitty`  | `~/.config/kitty` | Terminal config                                   |
 | `mako`   | `~/.config/mako`  | Notification daemon, themed in Noct               |
@@ -153,7 +157,7 @@ Run all commands from the repo root (`cd ~/Projects/dotfiles`).
 | ----------------------------- | ------------------------------------------------------ |
 | Preview a link (changes nothing) | `stow -n -v -t ~ <package>`                         |
 | Link a package                | `stow -v -t ~ <package>`                               |
-| Link several packages         | `stow -v -t ~ hypr fuzzel kitty mako mpd rmpc waybar wireplumber` |
+| Link several packages         | `stow -v -t ~ hypr cava fuzzel kitty mako mpd rmpc waybar wireplumber` |
 | Unlink a package              | `stow -D -v -t ~ <package>`                            |
 | Re-link (unlink, then link)   | `stow -R -v -t ~ <package>`                            |
 | List links in `~/.config`     | `ls -l ~/.config \| grep -- '->'`                      |
@@ -382,7 +386,7 @@ Before logging out after a deploy, check that the session dropdown shows **Hyprl
 
    rmpc is not in Fedora's repos, so it is built from source with Cargo (it needs Rust 1.88 or newer, and Fedora's `rust` is newer). `--root ~/.local` puts the binary in `~/.local/bin`, which is already on the PATH. There is no automatic update: run the same `cargo install` command again to rebuild the newest release. A COPR (`skoved/rmpc`) was tried first, but it only had an old Fedora 43 build from June 2025. If a shell still runs a removed rmpc from `/usr/bin`, run `hash -r`.
 
-   Music: run `mkdir -p ~/.local/share/mpd/playlists`, then `systemctl --user enable --now mpd.service`. Enable the **service, not `mpd.socket`**: the socket unit listens on port 6600 on every network interface and ignores the localhost-only `bind_to_address` in `mpd.conf`. MPD's own volume is off (`mixer_type "none"`), so rmpc's volume keys do nothing. Use the system volume keys instead. MPD always starts paused (`restore_paused "yes"`), so a restart never suddenly plays at the current volume.
+   Music: run `mkdir -p ~/.local/share/mpd/playlists`, then `systemctl --user enable --now mpd.service`. Enable the **service, not `mpd.socket`**: the socket unit listens on port 6600 on every network interface and ignores the localhost-only `bind_to_address` in `mpd.conf`. MPD's own volume is off (`mixer_type "none"`), so rmpc's volume keys do nothing. Use the system volume keys instead. MPD always starts paused (`restore_paused "yes"`), so a restart never suddenly plays at the current volume. Fedora's `cava` is built **without PipeWire input**, so `cava/.config/cava/config` uses `method = pulse` (PipeWire's PulseAudio layer) instead. With `method = pipewire` it fails with "built without 'pipewire' input support".
 
    Install FiraCode Nerd Font as well. Waybar, fuzzel, mako and hyprlock are all set to use it. The SDDM theme uses the system-wide `fira-code-fonts` package instead.
 
@@ -393,8 +397,8 @@ Before logging out after a deploy, check that the session dropdown shows **Hyprl
    git clone git@github.com:<user>/dotfiles.git
    cd dotfiles
    # Move any existing ~/.config/<app> folders aside first.
-   stow -n -v -t ~ hypr fuzzel kitty mako mpd rmpc waybar wireplumber
-   stow -v -t ~ hypr fuzzel kitty mako mpd rmpc waybar wireplumber
+   stow -n -v -t ~ hypr cava fuzzel kitty mako mpd rmpc waybar wireplumber
+   stow -v -t ~ hypr cava fuzzel kitty mako mpd rmpc waybar wireplumber
    ```
 
 6. Adjust `hypr/.config/hypr/monitors.lua` for the new machine. The WirePlumber rule matches one specific sound card by its device name, which includes a serial number, so it only applies to the same card.
@@ -449,7 +453,7 @@ Before logging out after a deploy, check that the session dropdown shows **Hyprl
 - [x] Custom SDDM theme (`noct`), copied from `system/` and not symlinked
 - [ ] GTK and Qt theming, plus a cursor theme, so Nautilus and file dialogs match
 - [x] Wallpaper picker for `~/Wallpapers` (`SUPER+W`), images and videos
-- [x] Music: MPD and rmpc in Noct
+- [x] Music: MPD, rmpc and cava in Noct
 - [ ] Music: a keybind for rmpc, and a Waybar now-playing widget through mpDris2
 - [ ] Waybar extras: media widget, Do Not Disturb toggle, idle inhibitor, GPU readout
 - [ ] GRUB theme

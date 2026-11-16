@@ -1,0 +1,30 @@
+; cava audio visualizer. Run it in a terminal next to rmpc.
+
+[general]
+framerate = 60
+; 0 = as many bars as fit the window
+bars = 0
+bar_width = 2
+bar_spacing = 1
+
+[input]
+; Fedora's cava is built without native PipeWire input, so this uses PipeWire's
+; PulseAudio compatibility layer instead. "auto" follows the default output.
+method = pulse
+source = auto
+
+[output]
+method = noncurses
+channels = stereo
+
+[color]
+; Noct: lavender at the bottom of each bar, cyan at the top.
+; "default" keeps kitty's own (transparent) background.
+background = default
+gradient = 1
+gradient_count = 2
+gradient_color_1 = '#CDB4FF'
+gradient_color_2 = '#97EEFF'
+
+[smoothing]
+noise_reduction = 77
