@@ -334,6 +334,22 @@ Theme rules:
 
 The video and poster are third-party media, so they are listed in `.gitignore` and are not in the repo. On a fresh clone, copy your own `background.mp4` and `poster.jpg` into `assets/` before deploying, or the theme shows a plain black background. Check the license before removing those `.gitignore` lines.
 
+To change the login video later, copy the new one to `~/Wallpapers/greeter.mp4` (the wallpaper picker skips that name) and run:
+
+```
+src=~/Wallpapers/greeter.mp4
+assets=/usr/share/sddm/themes/noct/assets
+poster=$(mktemp --suffix=.jpg)
+
+ffmpeg -y -v error -ss 4 -i "$src" -frames:v 1 -q:v 3 "$poster"
+sudo install -D -m 0644 -o root -g root "$src" "$assets/background.mp4"
+sudo install -D -m 0644 -o root -g root "$poster" "$assets/poster.jpg"
+sudo restorecon -v "$assets/background.mp4" "$assets/poster.jpg"
+rm "$poster"
+```
+
+The login screen cannot read your home folder, so the theme cannot point at `~/Wallpapers` directly. Symlinking into it would also let anything running as you change what root loads. Copying is the safe way. The `-ss 4` picks the poster frame at 4 seconds, so change it if that frame is dark. Keep the video small and h264: the login screen decodes it as the `sddm` user, and a very large or AV1 file may not play. The next login screen shows the new video, and `timeout 12 sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/noct` previews it.
+
 Before logging out after a deploy, check that the session dropdown shows **Hyprland (uwsm-managed)**. Preview results can differ from a real login, and the preview showed GNOME Classic as the default.
 
 ## Fresh machine setup
