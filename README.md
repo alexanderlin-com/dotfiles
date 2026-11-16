@@ -376,13 +376,13 @@ Before logging out after a deploy, check that the session dropdown shows **Hyprl
    sudo dnf install hyprland xdg-desktop-portal-hyprland
    sudo dnf install hyprpaper mpvpaper hyprlock hypridle hyprpolkitagent
    sudo dnf install grim slurp wl-clipboard cliphist libnotify
-   sudo dnf copr enable skoved/rmpc
-   sudo dnf install mpd mpc mpdris2 cava rmpc
+   sudo dnf install mpd mpc mpdris2 cava cargo rust
+   cargo install --locked --root ~/.local rmpc
    ```
 
-   rmpc is not in Fedora's repos. The `skoved/rmpc` COPR is third-party, and when this was set up its only package was `rmpc-git` from June 2025, built for Fedora 43. Check the COPR's Builds page for a recent fedora-44 build first, or build rmpc from source with Cargo instead.
+   rmpc is not in Fedora's repos, so it is built from source with Cargo (it needs Rust 1.88 or newer, and Fedora's `rust` is newer). `--root ~/.local` puts the binary in `~/.local/bin`, which is already on the PATH. There is no automatic update: run the same `cargo install` command again to rebuild the newest release. A COPR (`skoved/rmpc`) was tried first, but it only had an old Fedora 43 build from June 2025. If a shell still runs a removed rmpc from `/usr/bin`, run `hash -r`.
 
-   Music: run `mkdir -p ~/.local/share/mpd/playlists`, then `systemctl --user enable --now mpd.service`. Enable the **service, not `mpd.socket`**: the socket unit listens on port 6600 on every network interface and ignores the localhost-only `bind_to_address` in `mpd.conf`. MPD's own volume is off (`mixer_type "none"`), so rmpc's volume keys do nothing. Use the system volume keys instead.
+   Music: run `mkdir -p ~/.local/share/mpd/playlists`, then `systemctl --user enable --now mpd.service`. Enable the **service, not `mpd.socket`**: the socket unit listens on port 6600 on every network interface and ignores the localhost-only `bind_to_address` in `mpd.conf`. MPD's own volume is off (`mixer_type "none"`), so rmpc's volume keys do nothing. Use the system volume keys instead. MPD always starts paused (`restore_paused "yes"`), so a restart never suddenly plays at the current volume.
 
    Install FiraCode Nerd Font as well. Waybar, fuzzel, mako and hyprlock are all set to use it. The SDDM theme uses the system-wide `fira-code-fonts` package instead.
 
