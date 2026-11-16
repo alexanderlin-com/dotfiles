@@ -60,6 +60,13 @@ dotfiles/
 ├── mako/
 │   └── .config/mako/            ->  ~/.config/mako
 │       └── config
+├── mpd/
+│   └── .config/mpd/             ->  ~/.config/mpd
+│       └── mpd.conf
+├── rmpc/
+│   └── .config/rmpc/            ->  ~/.config/rmpc
+│       ├── config.ron
+│       └── themes/noct.ron
 ├── waybar/
 │   └── .config/waybar/          ->  ~/.config/waybar
 │       ├── config.jsonc
@@ -80,6 +87,8 @@ dotfiles/
 | `fuzzel` | `~/.config/fuzzel`| App launcher, themed in Noct                      |
 | `kitty`  | `~/.config/kitty` | Terminal config                                   |
 | `mako`   | `~/.config/mako`  | Notification daemon, themed in Noct               |
+| `mpd`    | `~/.config/mpd`   | Music Player Daemon, plays `~/Music` through PipeWire |
+| `rmpc`   | `~/.config/rmpc`  | Terminal MPD client, themed in Noct               |
 | `waybar` | `~/.config/waybar`| Status bar config, stylesheet and power menu      |
 | `wireplumber` | `~/.config/wireplumber` | Audio rule for the USB sound card volume curve |
 | `system` | not linked        | Root-owned files, deployed with `sudo` and `cp`   |
@@ -144,7 +153,7 @@ Run all commands from the repo root (`cd ~/Projects/dotfiles`).
 | ----------------------------- | ------------------------------------------------------ |
 | Preview a link (changes nothing) | `stow -n -v -t ~ <package>`                         |
 | Link a package                | `stow -v -t ~ <package>`                               |
-| Link several packages         | `stow -v -t ~ hypr fuzzel kitty mako waybar wireplumber` |
+| Link several packages         | `stow -v -t ~ hypr fuzzel kitty mako mpd rmpc waybar wireplumber` |
 | Unlink a package              | `stow -D -v -t ~ <package>`                            |
 | Re-link (unlink, then link)   | `stow -R -v -t ~ <package>`                            |
 | List links in `~/.config`     | `ls -l ~/.config \| grep -- '->'`                      |
@@ -367,7 +376,13 @@ Before logging out after a deploy, check that the session dropdown shows **Hyprl
    sudo dnf install hyprland xdg-desktop-portal-hyprland
    sudo dnf install hyprpaper mpvpaper hyprlock hypridle hyprpolkitagent
    sudo dnf install grim slurp wl-clipboard cliphist libnotify
+   sudo dnf copr enable skoved/rmpc
+   sudo dnf install mpd mpc mpdris2 cava rmpc
    ```
+
+   rmpc is not in Fedora's repos. The `skoved/rmpc` COPR is third-party, and when this was set up its only package was `rmpc-git` from June 2025, built for Fedora 43. Check the COPR's Builds page for a recent fedora-44 build first, or build rmpc from source with Cargo instead.
+
+   Music: run `mkdir -p ~/.local/share/mpd/playlists`, then `systemctl --user enable --now mpd.service`. Enable the **service, not `mpd.socket`**: the socket unit listens on port 6600 on every network interface and ignores the localhost-only `bind_to_address` in `mpd.conf`. MPD's own volume is off (`mixer_type "none"`), so rmpc's volume keys do nothing. Use the system volume keys instead.
 
    Install FiraCode Nerd Font as well. Waybar, fuzzel, mako and hyprlock are all set to use it. The SDDM theme uses the system-wide `fira-code-fonts` package instead.
 
@@ -378,8 +393,8 @@ Before logging out after a deploy, check that the session dropdown shows **Hyprl
    git clone git@github.com:<user>/dotfiles.git
    cd dotfiles
    # Move any existing ~/.config/<app> folders aside first.
-   stow -n -v -t ~ hypr fuzzel kitty mako waybar wireplumber
-   stow -v -t ~ hypr fuzzel kitty mako waybar wireplumber
+   stow -n -v -t ~ hypr fuzzel kitty mako mpd rmpc waybar wireplumber
+   stow -v -t ~ hypr fuzzel kitty mako mpd rmpc waybar wireplumber
    ```
 
 6. Adjust `hypr/.config/hypr/monitors.lua` for the new machine. The WirePlumber rule matches one specific sound card by its device name, which includes a serial number, so it only applies to the same card.
@@ -434,5 +449,7 @@ Before logging out after a deploy, check that the session dropdown shows **Hyprl
 - [x] Custom SDDM theme (`noct`), copied from `system/` and not symlinked
 - [ ] GTK and Qt theming, plus a cursor theme, so Nautilus and file dialogs match
 - [x] Wallpaper picker for `~/Wallpapers` (`SUPER+W`), images and videos
+- [x] Music: MPD and rmpc in Noct
+- [ ] Music: a keybind for rmpc, and a Waybar now-playing widget through mpDris2
 - [ ] Waybar extras: media widget, Do Not Disturb toggle, idle inhibitor, GPU readout
 - [ ] GRUB theme
