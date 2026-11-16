@@ -48,7 +48,7 @@ dotfiles/
 │       ├── monitors.lua             machine specific
 │       ├── programs.lua
 │       ├── rules.lua
-│       ├── hyprpaper.conf
+│       ├── scripts/wallpaper.sh     wallpaper picker for ~/Wallpapers
 │       ├── hyprlock.conf
 │       └── hypridle.conf
 ├── fuzzel/
@@ -227,13 +227,14 @@ Hyprland 0.55 and later use Lua as the default config language. The entry point 
 | `appearance.lua`, `colors.lua`, `animations.lua` | Look and feel   |
 | `input.lua`     | Keyboard, mouse, touchpad                     |
 | `autostart.lua` | Programs started with the session             |
-| `hyprpaper.conf`| Wallpaper daemon config                       |
+| `scripts/wallpaper.sh` | Wallpaper picker (see below)            |
 | `hyprlock.conf` | Lockscreen, themed in Noct                    |
 | `hypridle.conf` | Idle timeouts: lock at 10 min, screens off at 15 |
 
 Notes:
 
-- Companion tools such as hypridle, hyprlock and hyprpaper keep their own config files in the same `~/.config/hypr` folder. They still use the older `.conf` format, so check each tool's documentation.
+- Companion tools such as hypridle and hyprlock keep their own config files in the same `~/.config/hypr` folder. They still use the older `.conf` format, so check each tool's documentation.
+- Wallpapers: put images and videos in `~/Wallpapers` (not in this repo) and press `SUPER+W` to pick one. Images are shown by hyprpaper and videos by mpvpaper, which needs the `mpvpaper` package. The script writes hyprpaper's config at runtime and remembers the last choice in `~/.local/state/wallpaper/current`, which `autostart.lua` re-applies at login. `greeter.*` is skipped, because that file is the copy used by the login screen. Live video wallpapers keep decoding on the GPU while they play.
 - Dispatchers called through `hyprctl dispatch` must use the Lua syntax. `hyprctl dispatch dpms off` errors out on a Lua config. Use `hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'`, as `hypridle.conf` does. Many example configs online still use the old form.
 - A Lua `local` variable in one file is not visible in another. Define it where it is used, or have the module return it.
 - Monitors are matched by name (`desc:Samsung Electric Company C32F391`), not by port (`DP-2`), so moving a cable to another port does not break the layout. Find the names with `hyprctl monitors` and leave out the serial number. Only `monitors.lua` should differ between machines.
@@ -348,7 +349,7 @@ Before logging out after a deploy, check that the session dropdown shows **Hyprl
    sudo dnf install stow git kitty waybar fuzzel mako seahorse snapper
    sudo dnf copr enable lionheartp/Hyprland
    sudo dnf install hyprland xdg-desktop-portal-hyprland
-   sudo dnf install hyprpaper hyprlock hypridle hyprpolkitagent
+   sudo dnf install hyprpaper mpvpaper hyprlock hypridle hyprpolkitagent
    sudo dnf install grim slurp wl-clipboard cliphist libnotify
    ```
 
@@ -416,6 +417,6 @@ Before logging out after a deploy, check that the session dropdown shows **Hyprl
 - [x] Fix the silent bottom of the volume slider on the USB audio card (WirePlumber `ignore-dB`), with 2% and 1% volume steps
 - [ ] Custom SDDM theme (`noct`): built and previewed, still to be verified on a real login
 - [ ] GTK and Qt theming, plus a cursor theme, so Nautilus and file dialogs match
-- [ ] Move the wallpaper into the repo
+- [x] Wallpaper picker for `~/Wallpapers` (`SUPER+W`), images and videos
 - [ ] Waybar extras: media widget, Do Not Disturb toggle, idle inhibitor, GPU readout
 - [ ] GRUB theme
