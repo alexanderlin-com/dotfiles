@@ -26,6 +26,17 @@
         vertical_align: Center,
         horizontal_align: Center,
     ),
+    // Visualiser. The input must match the fifo output in mpd.conf. The look is in the theme.
+    cava: (
+        framerate: 60,
+        input: (
+            method: Fifo,
+            source: "/tmp/mpd.fifo",
+            sample_rate: 44100,
+            channels: 2,
+            sample_bits: 16,
+        ),
+    ),
     keybinds: (
         global: {
             ":":       CommandMode,
@@ -125,7 +136,16 @@
             name: "Queue",
             pane: Split(
                 direction: Horizontal,
-                panes: [(size: "40%", pane: Pane(AlbumArt)), (size: "60%", pane: Pane(Queue))],
+                panes: [
+                    (size: "40%", pane: Pane(AlbumArt)),
+                    (size: "60%", pane: Split(
+                        direction: Vertical,
+                        panes: [
+                            (size: "50%", pane: Pane(Queue)),
+                            (size: "50%", pane: Pane(Cava)),
+                        ],
+                    )),
+                ],
             ),
         ),
         (
