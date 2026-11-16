@@ -50,3 +50,30 @@ hl.window_rule({
 --     border_size = 0,
 --     rounding    = 0,
 -- })
+
+-- Frosted glass behind the bar, launcher and notifications. These are drawn
+-- slightly transparent (see the colors in waybar/style.css, fuzzel.ini and the
+-- mako config), so blurring what is behind them is what makes them look frosted.
+-- ignore_alpha skips fully transparent pixels, so only the visible panel blurs.
+-- Namespaces come from `hyprctl layers`.
+hl.layer_rule({
+    name  = "blur-waybar",
+    match = { namespace = "waybar" },
+    blur  = true,
+    blur_popups = true,
+    ignore_alpha = 0.2,
+})
+
+hl.layer_rule({
+    name  = "blur-launcher",
+    match = { namespace = "launcher" },
+    blur  = true,
+    ignore_alpha = 0.2,
+})
+
+hl.layer_rule({
+    name  = "blur-notifications",
+    match = { namespace = "notifications" },
+    blur  = true,
+    ignore_alpha = 0.2,
+})
