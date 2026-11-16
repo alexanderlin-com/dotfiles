@@ -431,7 +431,7 @@ Before logging out after a deploy, check that the session dropdown shows **Hyprl
 - [x] Screenshot keybind and lockscreen checks
 - [x] Waybar power menu
 - [x] Fix the silent bottom of the volume slider on the USB audio card (WirePlumber `ignore-dB`), with 2% and 1% volume steps
-- [ ] Custom SDDM theme (`noct`): built and previewed, still to be verified on a real login
+- [x] Custom SDDM theme (`noct`), copied from `system/` and not symlinked
 - [ ] GTK and Qt theming, plus a cursor theme, so Nautilus and file dialogs match
 - [x] Wallpaper picker for `~/Wallpapers` (`SUPER+W`), images and videos
 - [ ] Waybar extras: media widget, Do Not Disturb toggle, idle inhibitor, GPU readout
