@@ -107,7 +107,7 @@ A desktop PC. Several choices in this repo only make sense with the hardware in 
 | CPU / RAM | AMD Ryzen 9 5900X, 32 GB | |
 | Board | ASUS ROG Strix B550-F Gaming WiFi II | |
 | GPU | NVIDIA GeForce RTX 3070 (proprietary driver) | `env.lua` sets the NVIDIA Wayland variables |
-| Monitors | Three 1080p screens: HP P231 (left), Samsung C32F391 (middle, primary), ViewSonic VA2259 (right) | `monitors.lua` matches screens by name, not port, so moving a cable does not break the layout. Workspace 1 lives on the middle screen, 9 and 10 on the sides |
+| Monitors | HP P231 (left, 1080p), Samsung LS34H55xG ultrawide (middle, primary, 3440x1440 at 120 Hz), ViewSonic VA2259 (right, 1080p) | `monitors.lua` matches screens by name, not port, so moving a cable does not break the layout. The tops are aligned at y = 0 and the ultrawide extends below. Workspace 1 lives on the middle screen, 9 and 10 on the sides |
 | Audio | Creative Sound Blaster Play! 3 (USB) | Its hardware volume only spans 44 dB, which left the bottom of the slider silent. The `wireplumber` package fixes the curve |
 | Webcam | Creative Live! Cam Sync 1080p V2 | |
 | Keyboard | Realforce R3S | Its firmware handles its own remapping, so nothing here configures it. Print Screen is remapped to play/pause, which is why screenshots use `SUPER+SHIFT+S` |
@@ -250,7 +250,7 @@ Notes:
 - Wallpapers: put images and videos in `~/Wallpapers` (not in this repo) and press `SUPER+W` to pick one. Images are shown by hyprpaper and videos by mpvpaper, which needs the `mpvpaper` package. The script writes hyprpaper's config at runtime and remembers the last choice in `~/.local/state/wallpaper/current`, which `autostart.lua` re-applies at login. `greeter.*` is skipped, because that file is the copy used by the login screen. Live video wallpapers keep decoding on the GPU while they play.
 - Dispatchers called through `hyprctl dispatch` must use the Lua syntax. `hyprctl dispatch dpms off` errors out on a Lua config. Use `hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'`, as `hypridle.conf` does. Many example configs online still use the old form.
 - A Lua `local` variable in one file is not visible in another. Define it where it is used, or have the module return it.
-- Monitors are matched by name (`desc:Samsung Electric Company C32F391`), not by port (`DP-2`), so moving a cable to another port does not break the layout. Find the names with `hyprctl monitors` and leave out the serial number. Only `monitors.lua` should differ between machines.
+- Monitors are matched by name (`desc:Samsung Electric Company LS34H55xG`), not by port (`DP-2`), so moving a cable to another port does not break the layout. Find the names with `hyprctl monitors` and leave out the serial number. Only `monitors.lua` should differ between machines.
 - Workspace defaults: the middle monitor (DP-1) starts on workspace 1, the left one (DP-3) on 9 and the right one (HDMI-A-2) on 10. Workspaces 2-8 are not pinned, so they open on whichever monitor is focused. Rules only apply to newly created workspaces, so a running session keeps its old ones until the next login.
 - Volume keys move 2% per press, and 1% with Shift held. The USB card only has 88 hardware steps, so 1% presses sometimes land on the same step.
 - After every edit, run `hyprctl configerrors`. An empty result means the config parsed. Hyprland normally reloads on save, and `hyprctl reload` forces it.
