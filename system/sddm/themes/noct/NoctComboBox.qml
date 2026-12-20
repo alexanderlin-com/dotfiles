@@ -1,10 +1,11 @@
 import QtQuick
 import QtQuick.Controls.Basic
 
-// Dark, flat ComboBox in the Noct palette.
+// Flat ComboBox. Its colors come from Main.qml, as c.
 ComboBox {
     id: control
 
+    required property QtObject c
     property string fontFamily: "Fira Code"
 
     implicitHeight: 32
@@ -20,14 +21,14 @@ ComboBox {
 
         contentItem: Text {
             text: item.text
-            color: item.highlighted ? "#0A0A0A" : "#F0EBFF"
+            color: item.highlighted ? control.c.bg : control.c.fg
             font: control.font
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
             leftPadding: 8
         }
         background: Rectangle {
-            color: item.highlighted ? "#A0C4FF" : "transparent"
+            color: item.highlighted ? control.c.accent : "transparent"
         }
     }
 
@@ -35,7 +36,7 @@ ComboBox {
         x: control.width - width - 10
         y: (control.height - height) / 2
         text: "▾"
-        color: "#7A7A9A"
+        color: control.c.dim
         font.pixelSize: 12
     }
 
@@ -44,14 +45,14 @@ ComboBox {
         rightPadding: 28
         text: control.displayText
         font: control.font
-        color: "#F0EBFF"
+        color: control.c.fg
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
     }
 
     background: Rectangle {
-        color: "#0A0A0A"
-        border.color: (control.activeFocus || control.popup.visible) ? "#A0C4FF" : "#2A2A3A"
+        color: control.c.bg
+        border.color: (control.activeFocus || control.popup.visible) ? control.c.accent : control.c.line
         border.width: 1
         radius: 3
     }
@@ -69,8 +70,8 @@ ComboBox {
             currentIndex: control.highlightedIndex
         }
         background: Rectangle {
-            color: "#0A0A0A"
-            border.color: "#2A2A3A"
+            color: control.c.bg
+            border.color: control.c.line
             border.width: 1
             radius: 3
         }
