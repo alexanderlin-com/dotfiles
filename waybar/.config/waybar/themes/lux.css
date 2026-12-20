@@ -1,0 +1,15 @@
+/* Lux colors for Waybar.
+   Generated from templates/extras/waybar/NAME.css. Do not edit.
+   Load it with @import at the top of style.css. */
+@define-color bg         #FAFAFA;
+@define-color fg         #231F33;
+@define-color indigo     #E4DEFA;
+@define-color line       #C6C6D6;
+@define-color on_accent  #FFFFFF;
+@define-color dim        #565670;
+@define-color lavender   #7C4DDB;
+@define-color cyan       #0075AD;
+@define-color pink       #CC2E68;
+@define-color green      #1C7C45;
+@define-color peach      #A35A00;
+@define-color periwinkle #3F66DE;

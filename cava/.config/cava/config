@@ -1,4 +1,6 @@
 ; cava audio visualizer. Run it in a terminal next to rmpc.
+; Everything but the colors. cava 0.10.2 reads one file, so theme.sh writes
+; ./config from this file plus themes/<theme>.conf. Edit this one, not config.
 
 [general]
 framerate = 60
@@ -17,14 +19,15 @@ source = auto
 method = noncurses
 channels = stereo
 
+[smoothing]
+noise_reduction = 77
+; Noct colors for cava: periwinkle at the bottom of each bar, cyan at the top.
+; Generated from templates/extras/cava/NAME.conf. Do not edit.
+; cava 0.10.2 reads one file, so append this to the rest of the config.
+; "default" keeps the terminal's own (transparent) background.
 [color]
-; Noct: periwinkle at the bottom of each bar, cyan at the top.
-; "default" keeps kitty's own (transparent) background.
 background = default
 gradient = 1
 gradient_count = 2
 gradient_color_1 = '#A0C4FF'
 gradient_color_2 = '#38D0FF'
-
-[smoothing]
-noise_reduction = 77

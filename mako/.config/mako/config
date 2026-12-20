@@ -1,9 +1,7 @@
-# Noct
+# Colors of the active theme. scripts/theme.sh in the hypr package switches it.
+include=~/.config/mako/themes/active.conf
+
 font=FiraCode Nerd Font 11
-background-color=#0A0A0AD9
-text-color=#F0EBFF
-border-color=#2A2A3A
-progress-color=over #A0C4FF
 border-size=1
 border-radius=3
 padding=8,12
@@ -18,9 +16,7 @@ icons=0
 format=<b>%s</b>\n%b
 
 [urgency=low]
-text-color=#7A7A9A
 default-timeout=3000
 
 [urgency=critical]
-border-color=#FF8FAB
 default-timeout=0

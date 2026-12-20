@@ -3,8 +3,9 @@
 hl.on("hyprland.start", function ()
     -- Wallpaper: re-applies the last pick made with mainMod + W (see scripts/wallpaper.sh)
     hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/wallpaper.sh restore")
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("mako")
+    -- Theme: re-makes the links to the last pick made with mainMod + SHIFT + T
+    -- (see scripts/theme.sh), before the bar and notifications read their colors.
+    hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/theme.sh restore; waybar & mako")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
 

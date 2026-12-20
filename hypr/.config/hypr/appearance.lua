@@ -1,3 +1,5 @@
+-- Forget the cached copy, so `hyprctl reload` picks up a theme switch.
+package.loaded.colors = nil
 local c = require("colors")
 
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/

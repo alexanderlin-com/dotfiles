@@ -1,0 +1,184 @@
+#![enable(implicit_some)]
+#![enable(unwrap_newtypes)]
+#![enable(unwrap_variant_newtypes)]
+// Lux theme for rmpc.
+// Generated from templates/extras/rmpc/NAME.ron. Do not edit.
+(
+    default_album_art_path: None,
+    show_song_table_header: true,
+    draw_borders: true,
+    format_tag_separator: " | ",
+    browser_column_widths: [20, 38, 42],
+    background_color: None,
+    text_color: None,
+    header_background_color: None,
+    modal_background_color: None,
+    modal_backdrop: false,
+    preview_label_style: (fg: "#0075AD"),
+    preview_metadata_group_style: (fg: "#0075AD", modifiers: "Bold"),
+    tab_bar: (
+        enabled: true,
+        active_style: (fg: "#FAFAFA", bg: "#3F66DE", modifiers: "Bold"),
+        inactive_style: (),
+    ),
+    highlighted_item_style: (fg: "#3F66DE", modifiers: "Bold"),
+    current_item_style: (fg: "#FAFAFA", bg: "#3F66DE", modifiers: "Bold"),
+    borders_style: (fg: "#C6C6D6"),
+    highlight_border_style: (fg: "#3F66DE"),
+    symbols: (
+        song: "S",
+        dir: "D",
+        playlist: "P",
+        marker: "M",
+        ellipsis: "...",
+        song_style: None,
+        dir_style: None,
+        playlist_style: None,
+    ),
+    level_styles: (
+        info: (fg: "#3F66DE", bg: "#FAFAFA"),
+        warn: (fg: "#A35A00", bg: "#FAFAFA"),
+        error: (fg: "#CC2E68", bg: "#FAFAFA"),
+        debug: (fg: "#1C7C45", bg: "#FAFAFA"),
+        trace: (fg: "#9466F0", bg: "#FAFAFA"),
+    ),
+    progress_bar: (
+        symbols: ["[", "-", ">", " ", "]"],
+        track_style: (fg: "#C6C6D6"),
+        elapsed_style: (fg: "#3F66DE"),
+        thumb_style: (fg: "#3F66DE", bg: "#C6C6D6"),
+    ),
+    scrollbar: (
+        symbols: ["│", "█", "▲", "▼"],
+        track_style: (),
+        ends_style: (),
+        thumb_style: (fg: "#3F66DE"),
+    ),
+    song_table_format: [
+        (
+            prop: (kind: Property(Artist),
+                default: (kind: Text("Unknown"))
+            ),
+            width: "20%",
+        ),
+        (
+            prop: (kind: Property(Title),
+                default: (kind: Text("Unknown"))
+            ),
+            width: "35%",
+        ),
+        (
+            prop: (kind: Property(Album), style: (fg: "#231F33"),
+                default: (kind: Text("Unknown Album"), style: (fg: "#231F33"))
+            ),
+            width: "30%",
+        ),
+        (
+            prop: (kind: Property(Duration),
+                default: (kind: Text("-"))
+            ),
+            width: "15%",
+            alignment: Right,
+        ),
+    ],
+    components: {},
+    layout: Split(
+        direction: Vertical,
+        panes: [
+            (
+                pane: Pane(Header),
+                size: "2",
+            ),
+            (
+                pane: Pane(Tabs),
+                size: "3",
+            ),
+            (
+                pane: Pane(TabContent),
+                size: "100%",
+            ),
+            (
+                pane: Pane(ProgressBar),
+                size: "1",
+            ),
+        ],
+    ),
+    header: (
+        rows: [
+            (
+                left: [
+                    (kind: Text("["), style: (fg: "#0075AD", modifiers: "Bold")),
+                    (kind: Property(Status(StateV2(playing_label: "Playing", paused_label: "Paused", stopped_label: "Stopped"))), style: (fg: "#0075AD", modifiers: "Bold")),
+                    (kind: Text("]"), style: (fg: "#0075AD", modifiers: "Bold"))
+                ],
+                center: [
+                    (kind: Property(Song(Title)), style: (modifiers: "Bold"),
+                        default: (kind: Text("No Song"), style: (modifiers: "Bold"))
+                    )
+                ],
+                right: [
+                    (kind: Property(Widget(ScanStatus)), style: (fg: "#3F66DE")),
+                    (kind: Property(Widget(Volume)), style: (fg: "#3F66DE"))
+                ]
+            ),
+            (
+                left: [
+                    (kind: Property(Status(Elapsed))),
+                    (kind: Text(" / ")),
+                    (kind: Property(Status(Duration))),
+                    (kind: Text(" (")),
+                    (kind: Property(Status(Bitrate))),
+                    (kind: Text(" kbps)"))
+                ],
+                center: [
+                    (kind: Property(Song(Artist)), style: (fg: "#0075AD", modifiers: "Bold"),
+                        default: (kind: Text("Unknown"), style: (fg: "#0075AD", modifiers: "Bold"))
+                    ),
+                    (kind: Text(" - ")),
+                    (kind: Property(Song(Album)),
+                        default: (kind: Text("Unknown Album"))
+                    )
+                ],
+                right: [
+                    (
+                        kind: Property(Widget(States(
+                            active_style: (fg: "#231F33", modifiers: "Bold"),
+                            separator_style: (fg: "#231F33")))
+                        ),
+                        style: (fg: "#565670")
+                    ),
+                ]
+            ),
+        ],
+    ),
+    browser_song_format: [
+        (
+            kind: Group([
+                (kind: Property(Track)),
+                (kind: Text(" ")),
+            ])
+        ),
+        (
+            kind: Group([
+                (kind: Property(Artist)),
+                (kind: Text(" - ")),
+                (kind: Property(Title)),
+            ]),
+            default: (kind: Property(Filename))
+        ),
+    ],
+    // Visualiser bars: periwinkle at the bottom, cyan at the top. The background is
+    // left out, so it follows the terminal (and kitty's transparency).
+    cava: (
+        bar_width: 1,
+        bar_spacing: 1,
+        orientation: Bottom,
+        bar_color: Gradient({
+              0: "#3F66DE",
+            100: "#0075AD",
+        }),
+    ),
+    lyrics: (
+        timestamp: false
+    )
+)

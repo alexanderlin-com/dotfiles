@@ -1,0 +1,23 @@
+; cava audio visualizer. Run it in a terminal next to rmpc.
+; Everything but the colors. cava 0.10.2 reads one file, so theme.sh writes
+; ./config from this file plus themes/<theme>.conf. Edit this one, not config.
+
+[general]
+framerate = 60
+; 0 = as many bars as fit the window
+bars = 0
+bar_width = 2
+bar_spacing = 1
+
+[input]
+; Fedora's cava is built without native PipeWire input, so this uses PipeWire's
+; PulseAudio compatibility layer instead. "auto" follows the default output.
+method = pulse
+source = auto
+
+[output]
+method = noncurses
+channels = stereo
+
+[smoothing]
+noise_reduction = 77
