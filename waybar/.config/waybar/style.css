@@ -1,14 +1,16 @@
 /* Noct */
 @define-color bg       #0A0A0A;
-@define-color fg       #EEFFFF;
+@define-color fg       #F0EBFF;
 @define-color indigo   #3D3D6B;
+@define-color line     #2A2A3A;
+@define-color on_accent #000000;
 @define-color dim      #7A7A9A;
 @define-color lavender #CDB4FF;
-@define-color cyan     #97EEFF;
+@define-color cyan     #38D0FF;
 @define-color pink     #FF8FAB;
 @define-color green    #B8F0B0;
 @define-color peach    #FFD6A5;
-@define-color blue     #A0C4FF;
+@define-color periwinkle #A0C4FF;
 
 * {
     font-family: "FiraCode Nerd Font", "Fira Code", monospace;
@@ -21,7 +23,7 @@
 window#waybar {
     background: rgba(10, 10, 10, 0.85);
     color: @fg;
-    border: 1px solid @indigo;
+    border: 1px solid @line;
     border-radius: 3px;
 }
 
@@ -38,8 +40,8 @@ window#waybar {
 }
 
 #workspaces button.active {
-    background: @lavender;
-    color: @bg;
+    background: @periwinkle;
+    color: @on_accent;
 }
 
 #workspaces button.urgent {
@@ -70,9 +72,9 @@ window#waybar {
 
 #window    { color: @dim; }
 #clock     { color: @fg; }
-#cpu       { color: @blue; }
+#cpu       { color: @lavender; }
 #memory    { color: @peach; }
-#pulseaudio { color: @lavender; }
+#pulseaudio { color: @periwinkle; }
 #network   { color: @cyan; }
 
 #pulseaudio.muted,
@@ -82,7 +84,7 @@ window#waybar {
 
 tooltip {
     background: @bg;
-    border: 1px solid @indigo;
+    border: 1px solid @line;
     border-radius: 3px;
 }
 

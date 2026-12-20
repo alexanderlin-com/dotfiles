@@ -12,17 +12,17 @@
     header_background_color: None,
     modal_background_color: None,
     modal_backdrop: false,
-    preview_label_style: (fg: "#97EEFF"),
-    preview_metadata_group_style: (fg: "#97EEFF", modifiers: "Bold"),
+    preview_label_style: (fg: "#38D0FF"),
+    preview_metadata_group_style: (fg: "#38D0FF", modifiers: "Bold"),
     tab_bar: (
         enabled: true,
-        active_style: (fg: "#0A0A0A", bg: "#CDB4FF", modifiers: "Bold"),
+        active_style: (fg: "#0A0A0A", bg: "#A0C4FF", modifiers: "Bold"),
         inactive_style: (),
     ),
-    highlighted_item_style: (fg: "#CDB4FF", modifiers: "Bold"),
-    current_item_style: (fg: "#0A0A0A", bg: "#CDB4FF", modifiers: "Bold"),
-    borders_style: (fg: "#3D3D6B"),
-    highlight_border_style: (fg: "#CDB4FF"),
+    highlighted_item_style: (fg: "#A0C4FF", modifiers: "Bold"),
+    current_item_style: (fg: "#0A0A0A", bg: "#A0C4FF", modifiers: "Bold"),
+    borders_style: (fg: "#2A2A3A"),
+    highlight_border_style: (fg: "#A0C4FF"),
     symbols: (
         song: "S",
         dir: "D",
@@ -34,7 +34,7 @@
         playlist_style: None,
     ),
     level_styles: (
-        info: (fg: "#CDB4FF", bg: "#0A0A0A"),
+        info: (fg: "#A0C4FF", bg: "#0A0A0A"),
         warn: (fg: "#FFD6A5", bg: "#0A0A0A"),
         error: (fg: "#FF8FAB", bg: "#0A0A0A"),
         debug: (fg: "#B8F0B0", bg: "#0A0A0A"),
@@ -42,15 +42,15 @@
     ),
     progress_bar: (
         symbols: ["[", "-", ">", " ", "]"],
-        track_style: (fg: "#3D3D6B"),
-        elapsed_style: (fg: "#CDB4FF"),
-        thumb_style: (fg: "#CDB4FF", bg: "#3D3D6B"),
+        track_style: (fg: "#2A2A3A"),
+        elapsed_style: (fg: "#A0C4FF"),
+        thumb_style: (fg: "#A0C4FF", bg: "#2A2A3A"),
     ),
     scrollbar: (
         symbols: ["│", "█", "▲", "▼"],
         track_style: (),
         ends_style: (),
-        thumb_style: (fg: "#CDB4FF"),
+        thumb_style: (fg: "#A0C4FF"),
     ),
     song_table_format: [
         (
@@ -66,8 +66,8 @@
             width: "35%",
         ),
         (
-            prop: (kind: Property(Album), style: (fg: "#EEFFFF"),
-                default: (kind: Text("Unknown Album"), style: (fg: "#EEFFFF"))
+            prop: (kind: Property(Album), style: (fg: "#F0EBFF"),
+                default: (kind: Text("Unknown Album"), style: (fg: "#F0EBFF"))
             ),
             width: "30%",
         ),
@@ -105,9 +105,9 @@
         rows: [
             (
                 left: [
-                    (kind: Text("["), style: (fg: "#97EEFF", modifiers: "Bold")),
-                    (kind: Property(Status(StateV2(playing_label: "Playing", paused_label: "Paused", stopped_label: "Stopped"))), style: (fg: "#97EEFF", modifiers: "Bold")),
-                    (kind: Text("]"), style: (fg: "#97EEFF", modifiers: "Bold"))
+                    (kind: Text("["), style: (fg: "#38D0FF", modifiers: "Bold")),
+                    (kind: Property(Status(StateV2(playing_label: "Playing", paused_label: "Paused", stopped_label: "Stopped"))), style: (fg: "#38D0FF", modifiers: "Bold")),
+                    (kind: Text("]"), style: (fg: "#38D0FF", modifiers: "Bold"))
                 ],
                 center: [
                     (kind: Property(Song(Title)), style: (modifiers: "Bold"),
@@ -115,8 +115,8 @@
                     )
                 ],
                 right: [
-                    (kind: Property(Widget(ScanStatus)), style: (fg: "#CDB4FF")),
-                    (kind: Property(Widget(Volume)), style: (fg: "#CDB4FF"))
+                    (kind: Property(Widget(ScanStatus)), style: (fg: "#A0C4FF")),
+                    (kind: Property(Widget(Volume)), style: (fg: "#A0C4FF"))
                 ]
             ),
             (
@@ -129,8 +129,8 @@
                     (kind: Text(" kbps)"))
                 ],
                 center: [
-                    (kind: Property(Song(Artist)), style: (fg: "#97EEFF", modifiers: "Bold"),
-                        default: (kind: Text("Unknown"), style: (fg: "#97EEFF", modifiers: "Bold"))
+                    (kind: Property(Song(Artist)), style: (fg: "#38D0FF", modifiers: "Bold"),
+                        default: (kind: Text("Unknown"), style: (fg: "#38D0FF", modifiers: "Bold"))
                     ),
                     (kind: Text(" - ")),
                     (kind: Property(Song(Album)),
@@ -140,8 +140,8 @@
                 right: [
                     (
                         kind: Property(Widget(States(
-                            active_style: (fg: "#EEFFFF", modifiers: "Bold"),
-                            separator_style: (fg: "#EEFFFF")))
+                            active_style: (fg: "#F0EBFF", modifiers: "Bold"),
+                            separator_style: (fg: "#F0EBFF")))
                         ),
                         style: (fg: "#7A7A9A")
                     ),
@@ -165,15 +165,15 @@
             default: (kind: Property(Filename))
         ),
     ],
-    // Visualiser bars: lavender at the bottom, cyan at the top. The background is
+    // Visualiser bars: periwinkle at the bottom, cyan at the top. The background is
     // left out, so it follows the terminal (and kitty's transparency).
     cava: (
         bar_width: 1,
         bar_spacing: 1,
         orientation: Bottom,
         bar_color: Gradient({
-              0: "#CDB4FF",
-            100: "#97EEFF",
+              0: "#A0C4FF",
+            100: "#38D0FF",
         }),
     ),
     lyrics: (

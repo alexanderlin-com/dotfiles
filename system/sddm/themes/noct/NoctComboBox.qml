@@ -20,14 +20,14 @@ ComboBox {
 
         contentItem: Text {
             text: item.text
-            color: item.highlighted ? "#0A0A0A" : "#EEFFFF"
+            color: item.highlighted ? "#0A0A0A" : "#F0EBFF"
             font: control.font
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
             leftPadding: 8
         }
         background: Rectangle {
-            color: item.highlighted ? "#CDB4FF" : "transparent"
+            color: item.highlighted ? "#A0C4FF" : "transparent"
         }
     }
 
@@ -44,14 +44,14 @@ ComboBox {
         rightPadding: 28
         text: control.displayText
         font: control.font
-        color: "#EEFFFF"
+        color: "#F0EBFF"
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
     }
 
     background: Rectangle {
         color: "#0A0A0A"
-        border.color: (control.activeFocus || control.popup.visible) ? "#CDB4FF" : "#3D3D6B"
+        border.color: (control.activeFocus || control.popup.visible) ? "#A0C4FF" : "#2A2A3A"
         border.width: 1
         radius: 3
     }
@@ -70,7 +70,7 @@ ComboBox {
         }
         background: Rectangle {
             color: "#0A0A0A"
-            border.color: "#3D3D6B"
+            border.color: "#2A2A3A"
             border.width: 1
             radius: 3
         }

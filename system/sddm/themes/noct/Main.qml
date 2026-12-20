@@ -4,8 +4,8 @@ import QtQuick.Layouts
 import QtQuick.Window
 import QtMultimedia
 
-// Noct SDDM theme. Palette: bg 0A0A0A, fg EEFFFF, indigo 3D3D6B, dim 7A7A9A,
-// lavender CDB4FF, cyan 97EEFF, pink FF8FAB.
+// Noct SDDM theme. Palette: bg 0A0A0A, fg F0EBFF, line 2A2A3A, dim 7A7A9A,
+// periwinkle A0C4FF (accent), cyan 38D0FF, pink FF8FAB.
 Rectangle {
     id: root
     color: "#0A0A0A"
@@ -105,7 +105,7 @@ Rectangle {
         x: Math.round(root.width * 0.07)
         anchors.verticalCenter: parent.verticalCenter
         color: "#D90A0A0A"
-        border.color: "#3D3D6B"
+        border.color: "#2A2A3A"
         border.width: 1
         radius: 3
 
@@ -119,7 +119,7 @@ Rectangle {
 
             Text {
                 text: Qt.formatTime(root.now, "HH:mm")
-                color: "#EEFFFF"
+                color: "#F0EBFF"
                 font.family: root.fontFamily
                 font.pixelSize: 56
             }
@@ -135,7 +135,7 @@ Rectangle {
                 Layout.topMargin: 6
                 Layout.bottomMargin: 6
                 height: 1
-                color: "#3D3D6B"
+                color: "#2A2A3A"
             }
 
             NoctComboBox {
@@ -157,14 +157,14 @@ Rectangle {
                 passwordCharacter: "•"
                 placeholderText: "password"
                 placeholderTextColor: "#7A7A9A"
-                color: "#EEFFFF"
-                selectionColor: "#CDB4FF"
+                color: "#F0EBFF"
+                selectionColor: "#A0C4FF"
                 selectedTextColor: "#0A0A0A"
                 font.family: root.fontFamily
                 font.pixelSize: 13
                 background: Rectangle {
                     color: "#0A0A0A"
-                    border.color: password.activeFocus ? "#CDB4FF" : "#3D3D6B"
+                    border.color: password.activeFocus ? "#A0C4FF" : "#2A2A3A"
                     border.width: 1
                     radius: 3
                 }
@@ -202,7 +202,7 @@ Rectangle {
                     delegate: Text {
                         text: modelData.label
                         color: area.containsMouse
-                               ? (modelData.action === "poweroff" ? "#FF8FAB" : "#CDB4FF")
+                               ? (modelData.action === "poweroff" ? "#FF8FAB" : "#A0C4FF")
                                : "#7A7A9A"
                         font.family: root.fontFamily
                         font.pixelSize: 12
@@ -221,7 +221,7 @@ Rectangle {
 
                 Text {
                     text: "log in ›"
-                    color: loginArea.containsMouse ? "#97EEFF" : "#CDB4FF"
+                    color: loginArea.containsMouse ? "#38D0FF" : "#A0C4FF"
                     font.family: root.fontFamily
                     font.pixelSize: 12
 

@@ -1,9 +1,9 @@
 # Noct
 font=FiraCode Nerd Font 11
 background-color=#0A0A0AD9
-text-color=#EEFFFF
-border-color=#3D3D6B
-progress-color=over #CDB4FF
+text-color=#F0EBFF
+border-color=#2A2A3A
+progress-color=over #A0C4FF
 border-size=1
 border-radius=3
 padding=8,12

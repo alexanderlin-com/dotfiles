@@ -18,13 +18,13 @@ method = noncurses
 channels = stereo
 
 [color]
-; Noct: lavender at the bottom of each bar, cyan at the top.
+; Noct: periwinkle at the bottom of each bar, cyan at the top.
 ; "default" keeps kitty's own (transparent) background.
 background = default
 gradient = 1
 gradient_count = 2
-gradient_color_1 = '#CDB4FF'
-gradient_color_2 = '#97EEFF'
+gradient_color_1 = '#A0C4FF'
+gradient_color_2 = '#38D0FF'
 
 [smoothing]
 noise_reduction = 77

@@ -58,8 +58,8 @@ hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
 -- Saved to ~/Pictures/Screenshots and copied to the clipboard.
 local shot = [[sh -c 'f="$HOME/Pictures/Screenshots/$(date +"Screenshot From %Y-%m-%d %H-%M-%S").png"; ]]
 local shot_end = [[ "$f" && wl-copy < "$f" && notify-send "Screenshot saved" "$f"']]
--- slurp colors are RRGGBBAA: dimmed background, clear selection, lavender border.
-local slurp = [[slurp -b 0A0A0A99 -s 00000000 -c CDB4FFFF -w 1]]
+-- slurp colors are RRGGBBAA: dimmed background, clear selection, periwinkle border.
+local slurp = [[slurp -b 0A0A0A99 -s 00000000 -c A0C4FFFF -w 1]]
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(shot .. [[grim -g "$(]] .. slurp .. [[)"]] .. shot_end))
 hl.bind(mainMod .. " + CTRL + S",  hl.dsp.exec_cmd(shot .. "grim" .. shot_end))
 

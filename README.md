@@ -4,8 +4,6 @@ Personal configuration for a Fedora 44 desktop running Hyprland, managed with [G
 
 This repository holds the real files. Stow places symlinks in `$HOME` that point back into the repo, so editing a file through either path edits the same file. There is nothing to copy and nothing to keep in sync.
 
-> Keep this repository private until every file has been reviewed for secrets. See [Secrets and hygiene](#secrets-and-hygiene).
-
 ## Contents
 
 - [dotfiles](#dotfiles)
@@ -406,7 +404,7 @@ Before logging out after a deploy, check that the session dropdown shows **Hyprl
 
 ## Secrets and hygiene
 
-- Keep the repo private until every file has been reviewed.
+- The repo is public. Treat every commit as published for good.
 - Run `git diff` and read it before every commit. Look for tokens, API keys, email addresses, hostnames and personal paths.
 - Never commit `~/.ssh`, `.env` files, browser profiles, keyrings or password-manager data.
 - Use the GitHub `noreply` address as the commit email. Pushed history is permanent, and old commits keep whatever address they were made with.
