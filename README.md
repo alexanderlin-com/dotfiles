@@ -89,7 +89,7 @@ dotfiles/
 | `fuzzel` | `~/.config/fuzzel`| App launcher, themed in Noct                      |
 | `kitty`  | `~/.config/kitty` | Terminal config                                   |
 | `mako`   | `~/.config/mako`  | Notification daemon, themed in Noct               |
-| `mpd`    | `~/.config/mpd`   | Music Player Daemon, plays `~/Music` through PipeWire |
+| `mpd`    | `~/.config/mpd`   | Music Player Daemon, plays `~/music` through PipeWire |
 | `rmpc`   | `~/.config/rmpc`  | Terminal MPD client, themed in Noct               |
 | `waybar` | `~/.config/waybar`| Status bar config, stylesheet and power menu      |
 | `wireplumber` | `~/.config/wireplumber` | Audio rule for the USB sound card volume curve |
