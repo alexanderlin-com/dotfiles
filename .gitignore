@@ -1,3 +1,8 @@
 # Third-party media. Check the license before committing; see README "Secrets and hygiene".
 system/sddm/themes/noct/assets/background.mp4
 system/sddm/themes/noct/assets/poster.jpg
+
+# Made by hypr/scripts/theme.sh: links to the active theme, and cava's full config.
+kitty/.config/kitty/active.conf
+*/.config/*/themes/active.*
+cava/.config/cava/config
